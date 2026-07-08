@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografía: Competencias Docentes - Miguel Ángel Zabalza</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#115e59',
+            },
+            accent: {
+              emerald: '#10b981',
+              indigo: '#6366f1',
+              slate: '#0f172a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para transiciones fluidas */
+    .transition-all-300 {
+      transition: all 300s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Configuración especial de Impresión */
+    @media print {
+      body {
+        background: white !important;
+        color: #0f172a !important;
+        font-size: 11pt !important;
+      }
+      .print-force-block {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+      }
+      .print-card-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    /* Ocultar scrollbar estética */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body id="app-body" class="bg-slate-900 text-slate-100 font-sans transition-colors duration-500 selection:bg-brand-500 selection:text-slate-900 min-h-screen flex flex-col justify-between">
+
+  <!-- CAPA DE ENCABEZADO Y PORTADA ACADÉMICA -->
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 transition-colors duration-500" id="header-bar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <!-- Portada Requerida -->
+      <div class="flex items-center gap-4">
+        <div class="p-3 bg-brand-500/10 text-brand-500 rounded-2xl border border-brand-500/20">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="text-xs font-semibold text-brand-500 tracking-wider uppercase">Infografía Interactiva</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight" id="main-title">Competencias Docentes</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Basado en la obra de Miguel Ángel Zabalza</p>
+        </div>
+      </div>
+
+      <!-- Ficha Técnica del Estudiante -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 sm:flex sm:items-center gap-x-6 gap-y-2 text-xs border-t md:border-t-0 md:border-l border-slate-800 pt-3 md:pt-0 md:pl-6">
+        <div>
+          <p class="text-slate-500 font-medium">ESTUDIANTE</p>
+          <p class="font-semibold text-slate-200" id="student-name">Luis Miguel Guerrero</p>
+        </div>
+        <div>
+          <p class="text-slate-500 font-medium">ASIGNATURA</p>
+          <p class="font-semibold text-slate-200" id="subject-name">Módulo IV Competencias Docentes</p>
+        </div>
+        <div>
+          <p class="text-slate-500 font-medium">FECHA</p>
+          <p class="font-semibold text-slate-200" id="current-date">08-jun-2026</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-12">
+    
+    <!-- SECCIÓN INTRODUCTORIA Y CAMBIOS EN EL ESCENARIO UNIVERSITARIO -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch print-card-break">
+      <!-- Mensaje Inicial de Zabalza -->
+      <div class="lg:col-span-1 bg-slate-950/40 p-6 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-6 relative overflow-hidden" id="intro-box">
+        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span> Contextualización
+          </div>
+          <blockquote class="font-serif text-lg italic text-slate-300 leading-relaxed">
+            "¿Recuerdan a un profesor en especial en su vida universitaria?... un profesor en su carrera que les dejó una huella, un impacto en su vida profesional y personal... De eso voy a hablar hoy, de cómo identificar a una persona bien preparada."
+          </blockquote>
+        </div>
+        <div class="pt-4 border-t border-slate-800">
+          <p class="text-xs text-slate-500 uppercase tracking-wider">Premisa de Identidad Profesional</p>
+          <p class="text-sm font-semibold text-slate-300 mt-1">
+            Fusión de dos identidades: El especialista en su disciplina científica + El pedagogo capaz de aproximar el conocimiento.
+          </p>
+        </div>
+      </div>
+
+      <!-- Los Tres Vectores del Cambio -->
+      <div class="lg:col-span-2 bg-slate-950/40 p-6 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-6" id="vector-box">
+        <div>
+          <h3 class="text-lg font-bold text-white mb-2">La Evolución del Entorno Universitario</h3>
+          <p class="text-sm text-slate-400 mb-6">Las demandas al profesor universitario han mutado drásticamente en las últimas décadas a través de tres niveles fundamentales:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Vector 1: Escenario Institucional -->
+            <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 hover:border-brand-500/40 transition-colors duration-300">
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-sm mb-3">01</div>
+              <h4 class="font-bold text-sm text-slate-200 mb-1">Escenario Institucional</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Estudiantes más heterogéneos, autónomos y con un gap cultural generacional (ej. Revolución Francesa vs. Napster). Mayor peso de la empleabilidad y la presión externa de auditorías de calidad.</p>
+            </div>
+            <!-- Vector 2: Naturaleza del Conocimiento -->
+            <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 hover:border-brand-500/40 transition-colors duration-300">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-sm mb-3">02</div>
+              <h4 class="font-bold text-sm text-slate-200 mb-1">Naturaleza del Saber</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Hipertrofia de contenidos disponibles. De disciplinas estables a la atomización en redes infinitas de conocimiento web y demandas pluridisciplinares integrales.</p>
+            </div>
+            <!-- Vector 3: Rol del Profesor -->
+            <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 hover:border-brand-500/40 transition-colors duration-300">
+              <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center font-bold text-sm mb-3">03</div>
+              <h4 class="font-bold text-sm text-slate-200 mb-1">Rol Docente (Coreógrafo)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">De expositor solitario ("mirando al cielo") a un planificador de experiencias, "coreógrafo" del aprendizaje del alumno, gestor de recursos y facilitador de dinámicas.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 bg-slate-900/40 p-3 rounded-xl border border-slate-800/50 flex items-center gap-2">
+          <svg class="w-4 h-4 text-brand-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+          <span>El cambio obliga a concebir la docencia no como un añadido fortuito a la investigación, sino como una <strong>profesión sistemática de competencias</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE LAS 9 COMPETENCIAS DOCENTES -->
+    <section class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-400">Modelo Práctico de Zabalza</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Las 9 Competencias Docentes Clave</h2>
+        <p class="text-sm text-slate-400">Estructura operativa e interactiva. Haz clic en cada tarjeta para profundizar en su conceptualización, retos y los ejemplos prácticos expuestos por el autor en su conferencia.</p>
+      </div>
+
+      <!-- Grid de Tarjetas Interactivas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="competencies-grid">
+        
+        <!-- Competencia 1 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(1)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-brand-500/10 text-brand-400 rounded-md">C1</span>
+              <span class="text-slate-500 text-xs group-hover:text-brand-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-brand-400 transition-colors">Planificar el proceso de enseñanza y aprendizaje</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Capacidad de diseñar la materia poniéndose en la silla del estudiante. El paso de un programa de asignaturas puramente formal a una guía docente interactiva y efectiva.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-1" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Capacidad de organizar el plan de estudios o materia de forma racional, no rutinaria, abandonando listados inútiles de objetivos para estructurar un acompañamiento real a lo largo del curso.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-brand-400">Caso en el texto:</strong> Zabalza relata el reto de coordinar a más de 900 profesores universitarios españoles para repensar y rehacer su guía docente desde la perspectiva real del tiempo y esfuerzo del alumno.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 2 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(2)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded-md">C2</span>
+              <span class="text-slate-500 text-xs group-hover:text-emerald-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-emerald-400 transition-colors">Seleccionar y presentar contenidos disciplinares</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Organizar el conocimiento clasificando contenidos esenciales, necesarios y recomendables para evitar la hipertrofia conceptual y asegurar un aprendizaje con foco estructurado.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-2" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Frente a la explosión del conocimiento, el docente no puede enseñarlo todo. Debe dominar la estructura de nudos conceptuales (conceptos que conectan a otros) para priorizar lo que es verdaderamente sustantivo.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-emerald-400">Caso en el texto:</strong> Contratos de aprendizaje (ejemplo británico) donde los contenidos se segmentan y los estudiantes eligen el nivel de profundidad de su contrato de evaluación (A, B o C), adaptándose de forma flexible a su motivación.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 3 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(3)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-indigo-500/10 text-indigo-400 rounded-md">C3</span>
+              <span class="text-slate-500 text-xs group-hover:text-indigo-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-indigo-400 transition-colors">Ofrecer informaciones y explicaciones comprensibles</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Dominio de las leyes de la comunicación bidireccional y de la retórica para transmitir los puntos neurálgicos de la materia de forma clara, minimizando la pérdida informativa.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-3" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Organizar el discurso pedagógico. Evitar que el mensaje importante se degrade y se convierta en una "transmisión plana" donde el alumno solo recuerda detalles decorativos en lugar de los conceptos clave.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-indigo-400">Anécdota del texto:</strong> La profesora de arte en Palma de Mallorca. Durante la visita guiada a la catedral, la anécdota casual del "canónigo emparedado" opacaba por completo las complejas estructuras arquitectónicas en el examen final de los alumnos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 4 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(4)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-brand-500/10 text-brand-400 rounded-md">C4</span>
+              <span class="text-slate-500 text-xs group-hover:text-brand-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-brand-400 transition-colors">Alfabetización tecnológica y uso de las TIC</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Integración de herramientas digitales con una justificación estrictamente pedagógica. Trascender del mero repositorio estático a espacios colaborativos y foros en red.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-4" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Manejo didáctico de entornos virtuales. Exige comprender que las redes sociales, portales web y plataformas cambian la sintaxis de comunicación (mensajes ágiles en red) y promueven el trabajo interconectado.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-brand-400">Ejemplo práctico:</strong> El consorcio de universidades españolas (G9), donde los profesores comparten de forma conjunta un repositorio dinámico de casos prácticos, evaluaciones y recursos digitales.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 5 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(5)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded-md">C5</span>
+              <span class="text-slate-500 text-xs group-hover:text-emerald-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-emerald-400 transition-colors">Gestionar metodologías de trabajo didáctico</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Poseer un amplio portafolio de recursos metodológicos (casos, problemas, proyectos) y no depender en exclusiva de la clásica lección magistral expositiva.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-5" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Metáfora del martillo: "Si solo sé usar un martillo, veré a todo el mundo como clavos". Un repertorio flexible (PBL, simulación de casos, contratos de tutoría) empodera al aula y diversifica la formación.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-emerald-400">Referencia:</strong> Universidades australianas cuyos portales web docentes ofrecen y explican de forma detallada hasta 60 metodologías distintas para ser seleccionadas de forma crítica por los profesores.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 6 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(6)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-indigo-500/10 text-indigo-400 rounded-md">C6</span>
+              <span class="text-slate-500 text-xs group-hover:text-indigo-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-indigo-400 transition-colors">Relacionarse constructivamente con los alumnos</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Fomento de un ecosistema en el aula saludable, empático y libre de hostigamientos emocionales. Manejo efectivo del clima de aula y de la comunicación no verbal.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-6" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Habilidades socioafectivas aplicadas. Cuestiona la fobia académica generada por docentes que programan asignaturas para causar deserción y frustración escolar innecesaria.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-indigo-400">Crítica en el texto:</strong> Casos de carreras de Ingeniería Civil o Física que diseñan planes curriculares que destruyen de antemano la autoestima del alumno, asumiendo con displicencia que un curso de 4 años forzosamente requiera 6 o más años.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 7 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(7)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-brand-500/10 text-brand-400 rounded-md">C7</span>
+              <span class="text-slate-500 text-xs group-hover:text-brand-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-brand-400 transition-colors">Tutorías y acompañamiento formativo</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Superar el modelo pasivo de atención de dudas puntuales. Concebir la tutoría como un espacio estratégico para orientar itinerarios educativos personalizados.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-7" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Orientación personalizada, desarrollo de contratos y uso de herramientas alternativas como el portafolio de evidencias. Implica conocer los procesos cognitivos y motivacionales de los alumnos de manera directa.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-brand-400">Dato clave:</strong> Herramientas estructuradas que desplazan las pruebas planas de memoria y permiten la autoevaluación guiada y el feedback continuo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 8 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(8)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded-md">C8</span>
+              <span class="text-slate-500 text-xs group-hover:text-emerald-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-emerald-400 transition-colors">Reflexionar e investigar sobre la propia enseñanza</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Aplicar el rigor científico e investigador que el docente ya posee en su área disciplinar para el análisis experimental e innovación en su propia práctica educativa.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-8" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Conversión del aula en un laboratorio pedagógico. Analizar si una dinámica por problemas arroja mejores resultados que la expositiva tradicional y documentar hallazgos de forma rigurosa.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-emerald-400">Experimento real del texto:</strong> La comparación de dos profesores de matemáticas de ingeniería: ante el mismo grupo de alumnos, uno aplica 5 ejercicios imprevistos y diagnostica "mala preparación", mientras que el otro propone 80 integrales para la casa y todos las resuelven. El problema no era la preparación previa, era el tipo de reclamo y metodología.
+            </p>
+          </div>
+        </div>
+
+        <!-- Competencia 9 -->
+        <div class="bg-slate-950/50 rounded-3xl border border-slate-800/80 p-6 flex flex-col justify-between hover:scale-[1.02] hover:border-brand-500/60 transition-all duration-300 cursor-pointer print-card-break relative overflow-hidden group" onclick="toggleDetails(9)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-1 bg-indigo-500/10 text-indigo-400 rounded-md">C9</span>
+              <span class="text-slate-500 text-xs group-hover:text-indigo-400 transition-colors">Expandible ↓</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-100 group-hover:text-indigo-400 transition-colors">Implicarse institucionalmente</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+              Abandonar el "individualismo docente". Colaborar en equipos departamentales y facultativos para diseñar un proyecto de formación integrado y con identidad colectiva.
+            </p>
+          </div>
+          <!-- Contenido Expandible -->
+          <div id="details-9" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300 print-force-block">
+            <p><strong>¿En qué consiste?:</strong> Participar en la misión institucional de la facultad. Implica comprender y defender los perfiles profesionales unificados frente a la fragmentación desmedida de las materias individuales.</p>
+            <p class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-400">
+              <strong class="text-indigo-400">Tensión política analizada:</strong> Zabalza examina la reforma en España: el paso de facultades con excesivo poder, a la departamentalización radical que aisló al profesor, y de regreso a restaurar el poder de la facultad como eje articulador y cohesionador del plan de estudios.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ENFOQUES Y MODELOS DE FORMACIÓN DOCENTE -->
+    <section class="bg-slate-950/40 p-6 rounded-3xl border border-slate-800 space-y-6 print-card-break">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold text-brand-400 uppercase tracking-widest">¿Cómo se adquieren estas competencias?</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Vías de Profesionalización y Modelos de Formación</h2>
+        </div>
+        <div class="text-xs text-slate-400 bg-slate-900/60 border border-slate-800/80 px-4 py-2 rounded-2xl max-w-sm">
+          Zabalza enfatiza que el impacto formativo de la <strong>formación en servicio</strong> supera sustancialmente a la teórica inicial descontextualizada.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Modelo 1 -->
+        <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 space-y-3 hover:border-brand-500/30 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="p-2 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs shrink-0">A</span>
+            <h4 class="font-bold text-sm text-slate-200">Basado en Pares Académicos</h4>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Profesores senior (tutores con trayectoria) asumen la guía y acompañamiento directo de profesores noveles en el diseño de cursos, integrando y tendiendo puentes entre distintas generaciones en el aula.
+          </p>
+        </div>
+
+        <!-- Modelo 2 -->
+        <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 space-y-3 hover:border-brand-500/30 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold text-xs shrink-0">B</span>
+            <h4 class="font-bold text-sm text-slate-200">Enriquecimiento Doctrinal Dinámico</h4>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Metodologías como el "Sistema de Fichas" de la U. A. B. (fichas quincenales clasificadas por colores con casos, artículos y conceptos) y el modelo de lectura de libros patrocinada por la U. P. C. colgados en la red.
+          </p>
+        </div>
+
+        <!-- Modelo 3 -->
+        <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 space-y-3 hover:border-brand-500/30 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 font-bold text-xs shrink-0">C</span>
+            <h4 class="font-bold text-sm text-slate-200">Reflexión, Grabación y Acreditación</h4>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Grabación de clases en video para autoanálisis ("¿De verdad hablo de espaldas para la pizarra?"). Planes estratégicos de créditos acumulables que conducen a maestrías y doctorados en docencia universitaria.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA CON BIBLIOGRAFÍA EN APA (ESQUINA INFERIOR IZQUIERDA REQUERIDA) -->
+  <footer class="border-t border-slate-800 bg-slate-950 text-slate-400 py-6 mt-12 transition-colors duration-500" id="footer-bar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <!-- Bibliografía APA (Esquina inferior izquierda) -->
+      <div class="space-y-1.5 max-w-2xl">
+        <p class="text-[10px] font-bold text-brand-500 uppercase tracking-widest">Referencias Bibliográficas (Normas APA 7)</p>
+        <p class="text-xs text-slate-300 leading-relaxed" id="apa-ref">
+          Zabalza, M. Á. (2005). <em>Competencias docentes del profesorado universitario: Calidad y desarrollo profesional</em>. Conferencia dictada en la Pontificia Universidad Javeriana de Cali. Cali, Colombia.
+        </p>
+      </div>
+      
+      <!-- Copy y Certificación -->
+      <div class="text-right text-[11px] text-slate-500 self-end md:self-auto shrink-0 space-y-1">
+        <p>© 2026 Luis Miguel Guerrero. Reservados todos los derechos.</p>
+        <p class="italic text-slate-600">Mapeado conceptual y visualización interactiva basada en el texto original.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FUNCIONALIDAD DE EXPANDIR TARJETAS INTERACTIVAS
+    function toggleDetails(index) {
+      const detailsDiv = document.getElementById(`details-${index}`);
+      if (detailsDiv) {
+        const isHidden = detailsDiv.classList.contains('hidden');
+        // Ocultamos todos primero para que actúe como un acordeón limpio
+        for (let i = 1; i <= 9; i++) {
+          const div = document.getElementById(`details-${i}`);
+          if (div) div.classList.add('hidden');
+        }
+        // Si estaba oculto lo mostramos
+        if (isHidden) {
+          detailsDiv.classList.remove('hidden');
+        }
+      }
+    }
+  </script>
+</body>
+</html>
